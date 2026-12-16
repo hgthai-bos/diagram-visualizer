@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "circular-buffer",
+  "title": "Circular buffer producer–consumer flow",
+  "assumptions": ["Synthetic single producer and single consumer with four slots. Snapshot has two committed unread slots and no in-flight reservation. The write index advances modulo four."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [60, 45], "text": "Circular buffer producer–consumer flow", "role": "title" },
+    { "kind": "annotation", "id": "context", "at": [60, 90], "text": "Synthetic snapshot · 4 slots, 2 committed items" },
+    { "kind": "text", "id": "buffer-label", "at": [521, 153], "text": "Circular buffer · shared memory", "align": "center" },
+    {
+      "kind": "group",
+      "id": "buffer",
+      "children": [
+        { "kind": "container", "id": "buffer-region", "at": [323, 193], "size": [396, 171], "semantic": "physical", "fill": "solid" },
+        { "kind": "rectangle", "id": "slot-paper", "at": [345, 238], "size": [352, 70], "fill": "solid", "stroke": "canvas" },
+        {
+          "kind": "grid",
+          "id": "slots",
+          "at": [345, 238],
+          "rows": 1,
+          "columns": 4,
+          "cell": [88, 70],
+          "labelSize": 16,
+          "dash": "solid",
+          "cells": [
+            { "label": "0\nfree", "semantic": "inactive" },
+            { "label": "1\nready", "semantic": "valid" },
+            { "label": "2\nready", "semantic": "valid" },
+            { "label": "3\nfree", "semantic": "inactive" }
+          ]
+        },
+        { "kind": "annotation", "id": "read-index", "at": [345, 325], "text": "read index = 1" },
+        { "kind": "annotation", "id": "write-index", "at": [697, 325], "text": "write index = 3", "align": "right" }
+      ]
+    },
+    { "kind": "rounded-rectangle", "id": "producer", "at": [60, 227], "size": [168, 91], "label": "Producer\nreserve → write", "semantic": "compute", "labelSize": 18 },
+    { "kind": "rounded-rectangle", "id": "consumer", "at": [814, 227], "size": [168, 91], "label": "Consumer\nwait → read", "semantic": "compute", "labelSize": 18 },
+    { "kind": "arrow", "id": "commit", "points": [[235, 272], [316, 272]], "label": "commit", "labelOffset": 27 },
+    { "kind": "arrow", "id": "consume", "points": [[726, 272], [807, 272]], "label": "available", "labelOffset": 27 },
+    { "kind": "orthogonal-connector", "id": "release", "points": [[898, 329], [898, 411], [144, 411], [144, 329]], "stroke": "feedback" },
+    { "kind": "annotation", "id": "release-label", "at": [521, 427], "text": "release returns space to the producer", "align": "center" },
+    { "kind": "annotation", "id": "wrap-rule", "at": [521, 470], "text": "The write index wraps from slot 3 to slot 0.", "align": "center" }
+  ]
+}

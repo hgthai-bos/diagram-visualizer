@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "int8-quantization",
+  "title": "INT8 quantization and dequantization",
+  "assumptions": ["Synthetic signed per-tensor affine quantizer with positive scale s and integer zero point z. Round to nearest with ties to even. The example uses s = 0.1 and z = 0."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [60, 42], "text": "INT8 quantization and dequantization", "role": "title" },
+    { "kind": "annotation", "id": "parameters", "at": [60, 90], "text": "Synthetic affine quantizer · scale s > 0 · INT8 zero point z" },
+    { "kind": "ellipse", "id": "input", "at": [60, 171], "size": [150, 112], "semantic": "valid", "label": "real x" },
+    {
+      "kind": "rounded-rectangle",
+      "id": "quantize",
+      "at": [255, 171],
+      "size": [290, 112],
+      "semantic": "compute",
+      "label": "Quantize\nq = clip(round(x/s) + z,\n−128, 127)",
+      "labelSize": 19
+    },
+    { "kind": "memory-region", "id": "int8", "at": [600, 171], "size": [145, 112], "semantic": "physical", "label": "INT8 q\n−128 to 127", "labelSize": 18 },
+    {
+      "kind": "rounded-rectangle",
+      "id": "dequantize",
+      "at": [800, 171],
+      "size": [219, 112],
+      "semantic": "compute",
+      "label": "Dequantize\nx̂ = s × (q − z)",
+      "labelSize": 19
+    },
+    { "kind": "ellipse", "id": "output", "at": [1074, 171], "size": [150, 112], "semantic": "valid", "label": "real x̂" },
+    { "kind": "arrow", "id": "x-arrow", "points": [[215, 227], [249, 227]] },
+    { "kind": "arrow", "id": "q-arrow", "points": [[551, 227], [594, 227]] },
+    { "kind": "arrow", "id": "read-q", "points": [[751, 227], [794, 227]] },
+    { "kind": "arrow", "id": "reconstruct", "points": [[1025, 227], [1068, 227]] },
+    {
+      "kind": "group",
+      "id": "rounding-example",
+      "children": [
+        { "kind": "container", "id": "parameters-frame", "at": [60, 341], "size": [1164, 107], "semantic": "control" },
+        { "kind": "text", "id": "example-label", "at": [83, 358], "text": "Example with s = 0.1 and z = 0" },
+        { "kind": "annotation", "id": "example-math", "at": [83, 400], "text": "x = −1.36   →   round(−13.6) = −14   →   q = −14   →   x̂ = −1.40" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "tensor-layout",
+  "title": "Tiled tensor layout",
+  "assumptions": ["Illustrative logical and tile shapes."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [160, 38], "text": "Tiled tensor layout", "role": "title" },
+    { "kind": "tiled-tensor", "id": "tensor", "at": [160, 155], "logical": [24, 40], "tile": [16, 16], "cellSize": 7 },
+    { "kind": "annotation", "id": "logical-shape", "at": [328, 416], "text": "Logical 24×40 · tiles 16×16", "align": "center" }
+  ]
+}

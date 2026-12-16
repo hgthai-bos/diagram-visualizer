@@ -1,0 +1,423 @@
+{
+  "api": {
+    "label": "API",
+    "semantic": "host",
+    "aliases": [
+      "Application programming interface",
+      "giao diện lập trình"
+    ],
+    "shape": "rectangle"
+  },
+  "attention-block": {
+    "label": "Attention block",
+    "semantic": "compute",
+    "shape": "rectangle"
+  },
+  "bram": {
+    "label": "BRAM",
+    "semantic": "sram",
+    "aliases": [
+      "block RAM"
+    ],
+    "shape": "rectangle"
+  },
+  "bus": {
+    "label": "Bus",
+    "semantic": "interconnect",
+    "aliases": [
+      "System bus"
+    ],
+    "shape": "rectangle"
+  },
+  "circular-buffer": {
+    "label": "Circular buffer",
+    "semantic": "sram",
+    "aliases": [
+      "CB",
+      "bộ đệm vòng",
+      "vùng đệm vòng",
+      "output circular buffer",
+      "input circular buffer"
+    ],
+    "shape": "rectangle"
+  },
+  "compute": {
+    "label": "Compute engine",
+    "semantic": "compute",
+    "aliases": [
+      "processing element",
+      "PE",
+      "operator",
+      "khối tính toán",
+      "predictor",
+      "decoder",
+      "encoder",
+      "conditioning"
+    ],
+    "shape": "rectangle"
+  },
+  "config-unit": {
+    "label": "Configuration unit",
+    "semantic": "control",
+    "aliases": [
+      "Config unit",
+      "khối cấu hình"
+    ],
+    "shape": "rectangle"
+  },
+  "control": {
+    "label": "Controller",
+    "semantic": "control",
+    "aliases": [
+      "memory controller",
+      "bộ điều khiển"
+    ],
+    "shape": "rectangle"
+  },
+  "core-grid": {
+    "label": "Core grid",
+    "semantic": "compute",
+    "aliases": [
+      "mesh",
+      "lưới lõi",
+      "grid",
+      "worker grid",
+      "worker core grid",
+      "core array",
+      "worker array"
+    ],
+    "shape": "container"
+  },
+  "data-mover": {
+    "label": "Data mover",
+    "semantic": "interconnect",
+    "aliases": [
+      "Reader",
+      "Writer",
+      "bộ di chuyển dữ liệu"
+    ],
+    "shape": "rectangle"
+  },
+  "dispatcher": {
+    "label": "Dispatcher",
+    "semantic": "control",
+    "aliases": [
+      "bộ điều phối"
+    ],
+    "shape": "rectangle"
+  },
+  "dma": {
+    "label": "DMA",
+    "semantic": "interconnect",
+    "aliases": [
+      "Direct memory access",
+      "DMA engine",
+      "bộ DMA"
+    ],
+    "shape": "rectangle"
+  },
+  "dram": {
+    "label": "DRAM",
+    "semantic": "dram",
+    "aliases": [
+      "Device DRAM",
+      "Off-chip DRAM",
+      "bộ nhớ DRAM"
+    ],
+    "shape": "rectangle"
+  },
+  "error": {
+    "label": "Error",
+    "semantic": "unknown",
+    "aliases": [
+      "lỗi"
+    ],
+    "shape": "rectangle"
+  },
+  "function": {
+    "label": "Function",
+    "semantic": "host",
+    "aliases": [
+      "hàm"
+    ],
+    "shape": "rectangle"
+  },
+  "group": {
+    "label": "Group",
+    "semantic": "unknown",
+    "aliases": [
+      "nhóm"
+    ],
+    "shape": "container"
+  },
+  "hardware-subsystem": {
+    "label": "Hardware subsystem",
+    "semantic": "host",
+    "aliases": [
+      "subsystem",
+      "system",
+      "phân hệ"
+    ],
+    "shape": "container"
+  },
+  "host-cpu": {
+    "label": "Host CPU",
+    "semantic": "host",
+    "aliases": [
+      "CPU host",
+      "CPU máy chủ",
+      "bộ xử lý máy chủ"
+    ],
+    "shape": "rectangle"
+  },
+  "host-memory": {
+    "label": "Host memory",
+    "semantic": "host",
+    "aliases": [
+      "Host RAM",
+      "System memory",
+      "bộ nhớ máy chủ",
+      "RAM máy chủ"
+    ],
+    "shape": "rectangle"
+  },
+  "interconnect": {
+    "label": "Interconnect",
+    "semantic": "interconnect",
+    "aliases": [
+      "liên kết"
+    ],
+    "shape": "rectangle"
+  },
+  "io": {
+    "label": "External interface",
+    "semantic": "io",
+    "aliases": [
+      "PCIe",
+      "Host interface",
+      "External I/O",
+      "giao diện ngoài",
+      "PCIe interface"
+    ],
+    "shape": "rectangle"
+  },
+  "l1-sram": {
+    "label": "L1 SRAM",
+    "semantic": "sram",
+    "aliases": [
+      "L1 memory",
+      "bộ nhớ L1",
+      "L1"
+    ],
+    "shape": "rectangle"
+  },
+  "matrix-engine": {
+    "label": "Matrix engine",
+    "semantic": "compute",
+    "aliases": [
+      "matrix unit",
+      "bộ tính ma trận",
+      "khối tính ma trận"
+    ],
+    "shape": "rectangle"
+  },
+  "memory-layout": {
+    "label": "Memory layout",
+    "semantic": "sram",
+    "aliases": [
+      "address map",
+      "bản đồ địa chỉ"
+    ],
+    "shape": "container"
+  },
+  "noc": {
+    "label": "NoC",
+    "semantic": "interconnect",
+    "aliases": [
+      "Network on chip",
+      "mạng trên chip",
+      "NoC input",
+      "NoC output"
+    ],
+    "shape": "rectangle"
+  },
+  "noc-router": {
+    "label": "NoC router",
+    "semantic": "interconnect",
+    "aliases": [
+      "Router",
+      "bộ định tuyến"
+    ],
+    "shape": "rectangle"
+  },
+  "node": {
+    "label": "Component",
+    "semantic": "unknown",
+    "aliases": [
+      "generic",
+      "thành phần"
+    ],
+    "shape": "rectangle"
+  },
+  "packer": {
+    "label": "Packer",
+    "semantic": "interconnect",
+    "aliases": [
+      "pack"
+    ],
+    "shape": "rectangle"
+  },
+  "quantization-block": {
+    "label": "Quantization",
+    "semantic": "compute",
+    "shape": "rectangle"
+  },
+  "register": {
+    "label": "Register",
+    "semantic": "register",
+    "aliases": [
+      "Registers",
+      "SRC register",
+      "DST register",
+      "Register file",
+      "thanh ghi"
+    ],
+    "shape": "rectangle"
+  },
+  "risc-processor": {
+    "label": "RISC processor",
+    "semantic": "control",
+    "aliases": [
+      "RISC",
+      "TRISC",
+      "bộ xử lý RISC"
+    ],
+    "shape": "rectangle"
+  },
+  "scheduler": {
+    "label": "Scheduler",
+    "semantic": "control",
+    "aliases": [
+      "bộ lập lịch"
+    ],
+    "shape": "rectangle"
+  },
+  "shard": {
+    "label": "Shard",
+    "semantic": "tensor",
+    "aliases": [
+      "Tensor shard",
+      "phân mảnh"
+    ],
+    "shape": "rectangle"
+  },
+  "software": {
+    "label": "Software module",
+    "semantic": "host",
+    "aliases": [
+      "Module",
+      "software modules",
+      "Runtime",
+      "mô đun",
+      "phần mềm",
+      "process",
+      "producer",
+      "consumer"
+    ],
+    "shape": "rectangle"
+  },
+  "sram": {
+    "label": "SRAM",
+    "semantic": "sram",
+    "aliases": [
+      "static RAM"
+    ],
+    "shape": "rectangle"
+  },
+  "sync-unit": {
+    "label": "Synchronization unit",
+    "semantic": "control",
+    "aliases": [
+      "Sync unit",
+      "khối đồng bộ"
+    ],
+    "shape": "rectangle"
+  },
+  "tensix-core": {
+    "label": "Tensix core",
+    "semantic": "compute",
+    "aliases": [
+      "Tensix",
+      "lõi Tensix"
+    ],
+    "shape": "rectangle"
+  },
+  "tensor": {
+    "label": "Tensor",
+    "semantic": "tensor",
+    "aliases": [
+      "Activation",
+      "Input tensor",
+      "Output tensor",
+      "ten xơ",
+      "input",
+      "output",
+      "tokens",
+      "waveform",
+      "audio codes"
+    ],
+    "shape": "rectangle"
+  },
+  "tile": {
+    "label": "Tile",
+    "semantic": "tensor",
+    "aliases": [
+      "Tensor tile",
+      "ô tensor"
+    ],
+    "shape": "rectangle"
+  },
+  "transformer-block": {
+    "label": "Transformer block",
+    "semantic": "compute",
+    "shape": "rectangle"
+  },
+  "unknown": {
+    "label": "Unknown",
+    "semantic": "unknown",
+    "aliases": [
+      "unverified",
+      "chưa xác minh",
+      "không rõ"
+    ],
+    "shape": "rectangle"
+  },
+  "unpacker": {
+    "label": "Unpacker",
+    "semantic": "interconnect",
+    "aliases": [
+      "unpack"
+    ],
+    "shape": "rectangle"
+  },
+  "vector-engine": {
+    "label": "Vector engine",
+    "semantic": "compute",
+    "aliases": [
+      "vector unit",
+      "bộ tính vector",
+      "khối tính véc tơ"
+    ],
+    "shape": "rectangle"
+  },
+  "weight": {
+    "label": "Weights",
+    "semantic": "weight",
+    "aliases": [
+      "Model weights",
+      "Parameter tensor",
+      "trọng số"
+    ],
+    "shape": "rectangle"
+  }
+}

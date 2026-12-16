@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "hardware-architecture",
+  "title": "Hardware architecture",
+  "assumptions": ["Schematic blocks and links. Capacities and performance are unspecified."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [60, 42], "text": "Hardware architecture", "role": "title" },
+    {
+      "kind": "group",
+      "id": "device-block",
+      "children": [
+        { "kind": "container", "id": "device", "at": [60, 113], "size": [590, 280] },
+        { "kind": "annotation", "id": "device-label", "at": [84, 134], "text": "Device boundary" },
+        { "kind": "rounded-rectangle", "id": "compute", "at": [95, 220], "size": [185, 90], "semantic": "compute", "label": "Compute engine" },
+        { "kind": "memory-region", "id": "local-memory", "at": [429, 220], "size": [185, 90], "semantic": "physical", "label": "Local memory" },
+        { "kind": "bidirectional-arrow", "id": "memory-traffic", "points": [[291, 265], [418, 265]], "label": "load / store" }
+      ]
+    },
+    { "kind": "rounded-rectangle", "id": "controller", "at": [733, 220], "size": [160, 90], "semantic": "control", "label": "Controller" },
+    { "kind": "arrow", "id": "control-path", "points": [[725, 265], [657, 265]] }
+  ]
+}

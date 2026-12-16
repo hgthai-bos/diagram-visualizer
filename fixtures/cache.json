@@ -1,0 +1,38 @@
+{
+  "entries": {
+    "example": {
+      "scope": "synthetic",
+      "verifiedOn": "fixture",
+      "sources": {
+        "example": {
+          "revision": "v1"
+        }
+      },
+      "evidence": {
+        "path": "fixtures/source.json",
+        "sha256": "53d11c00638318598db7985c532d6315f4d5dff3c3866885d103e4613cdb7534"
+      },
+      "claims": [
+        "Synthetic entry point"
+      ]
+    },
+    "working": {
+      "scope": "synthetic",
+      "verifiedOn": "fixture",
+      "sources": {
+        "example": {
+          "revision": "v1",
+          "mutable": true,
+          "contentHash": "53d11c00638318598db7985c532d6315f4d5dff3c3866885d103e4613cdb7534"
+        }
+      },
+      "evidence": {
+        "path": "fixtures/source.json",
+        "sha256": "53d11c00638318598db7985c532d6315f4d5dff3c3866885d103e4613cdb7534"
+      },
+      "claims": [
+        "Synthetic entry point"
+      ]
+    }
+  }
+}

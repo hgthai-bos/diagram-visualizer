@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "id": "control-loop",
+  "templateVersion": "1.0.0",
+  "title": "Queue admission protocol",
+  "architecture": {
+    "id": "control-loop",
+    "scope": "synthetic",
+    "level": "overview"
+  },
+  "family": "control-flow",
+  "components": [
+    {
+      "id": "scheduler",
+      "type": "scheduler"
+    },
+    {
+      "id": "dispatch",
+      "type": "dispatcher"
+    },
+    {
+      "id": "worker",
+      "type": "vector-engine"
+    },
+    {
+      "id": "sync",
+      "type": "sync-unit"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "scheduler",
+      "to": "dispatch",
+      "label": "Enqueue",
+      "kind": "control_flow"
+    },
+    {
+      "from": "dispatch",
+      "to": "worker",
+      "label": "Launch",
+      "kind": "execution_flow"
+    },
+    {
+      "from": "worker",
+      "to": "sync",
+      "label": "Signal",
+      "kind": "synchronization"
+    }
+  ],
+  "assumptions": [
+    "Synthetic teaching example. No product topology or performance is implied."
+  ]
+}

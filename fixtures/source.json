@@ -1,0 +1,15 @@
+{
+  "id": "source-demo",
+  "title": "Static call sites",
+  "templateVersion": "1.0.0",
+  "source": {
+    "revision": "fixture-1",
+    "files": {
+      "app.py": "import calc\ndef main():\n    run()\n\ndef run():\n    missing()\n",
+      "calc.py": "def scale():\n    return 1\n",
+      "worker.cpp": "#include \"lookup.h\"\nvoid update() { }\nint main() { update(); return 0; }\n",
+      "lookup.h": "void update();\n",
+      "README.md": "# Worker contract\n"
+    }
+  }
+}

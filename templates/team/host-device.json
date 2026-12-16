@@ -1,0 +1,79 @@
+{
+  "version": 2,
+  "id": "host-device",
+  "templateVersion": "1.0.0",
+  "title": "Host and accelerator",
+  "architecture": {
+    "id": "host-device",
+    "scope": "synthetic",
+    "level": "overview"
+  },
+  "family": "hardware-overview",
+  "components": [
+    {
+      "id": "host",
+      "type": "host-cpu",
+      "ports": [
+        "out"
+      ]
+    },
+    {
+      "id": "device",
+      "type": "hardware-subsystem",
+      "label": "Accelerator",
+      "direction": "TB",
+      "components": [
+        {
+          "id": "dispatch",
+          "type": "dispatcher",
+          "ports": [
+            "in"
+          ]
+        },
+        {
+          "id": "engine",
+          "type": "matrix-engine"
+        },
+        {
+          "id": "scratch",
+          "type": "sram"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "type": "dram"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "host",
+      "to": "dispatch",
+      "label": "Submit",
+      "kind": "control_flow",
+      "sourcePort": "out",
+      "targetPort": "in"
+    },
+    {
+      "from": "dispatch",
+      "to": "engine",
+      "label": "Start",
+      "kind": "control_flow"
+    },
+    {
+      "from": "engine",
+      "to": "scratch",
+      "label": "Results",
+      "kind": "data_flow"
+    },
+    {
+      "from": "scratch",
+      "to": "memory",
+      "label": "Store",
+      "kind": "data_flow"
+    }
+  ],
+  "assumptions": [
+    "Synthetic teaching example. No product topology or performance is implied."
+  ]
+}

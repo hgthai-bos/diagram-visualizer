@@ -1,0 +1,9 @@
+# Shared conventions
+
+Use `version: 2`, `id`, `title`, `family`, `architecture: {id, scope, level}` and `components`. Optional `relationships` contain `from`, `to`, `kind` and `label`. Identifiers start with a lowercase letter and use ASCII letters, numbers and hyphens up to 70 characters. Keep stable IDs for repeated instances. Use `parent` or nested `components` and named `ports` with `sourcePort` / `targetPort`. Define actual tensor dimensions in `shape` or 2D `logical` and `tile`. Use integer bytes with offsets relative to `baseAddress`. Use `regions` on memory-layout. Keep canonical labels unless the input distinguishes instances. Never translate identifiers.
+
+Use [components.json](components.json) for canonical types, display labels and aliases. Resolve general phrasing in the user's language. Use `unknown` with a meaningful label for an unregistered concept. Mark unsupported relationships `status: "inferred"` or `"unknown"`. Distinguish evidence from interpretation. Flag contradictions. Record provided scope and unresolved information in `assumptions`. Never turn missing evidence into a verified link.
+
+Read [edges.json](edges.json) for direction, labels and patterns. Use data_flow for payloads, execution_flow for calls or order, control_flow for commands, synchronization for waits/signals, dependency for imports, physical_link for undirected topology, annotation for notes, unverified for unresolved links. Bidirectional data requires explicit evidence for both directions and `verified: true`. Never infer causality from timestamps.
+
+[profiles.json](profiles.json) selects the native font, outlines and fills. [design-tokens.json](design-tokens.json) owns the colors. SKETCH uses hand-drawn rounded geometry. TECHNICAL uses crisp rectangular blocks. Both use the same graph, component roles, dashed system boundaries, orthogonal routes and cross-hatched padding. Do not change facts to fit a profile.

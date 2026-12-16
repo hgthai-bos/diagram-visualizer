@@ -1,0 +1,71 @@
+{
+  "hardware-overview": {
+    "layout": "layered",
+    "direction": "LR",
+    "order": [
+      "host-cpu",
+      "host-memory",
+      "io",
+      "interconnect",
+      "noc",
+      "hardware-subsystem",
+      "dram"
+    ]
+  },
+  "chip-architecture": {
+    "layout": "grid",
+    "direction": "LR"
+  },
+  "core-microarchitecture": {
+    "layout": "layered",
+    "direction": "TB"
+  },
+  "memory-hierarchy": {
+    "layout": "layered",
+    "direction": "TB",
+    "order": [
+      "register",
+      "l1-sram",
+      "sram",
+      "bram",
+      "dram",
+      "host-memory"
+    ]
+  },
+  "memory-address-map": {
+    "layout": "memory",
+    "direction": "TB"
+  },
+  "tensor-tiling": {
+    "layout": "grid",
+    "direction": "LR"
+  },
+  "data-flow": {
+    "layout": "layered",
+    "direction": "LR"
+  },
+  "control-flow": {
+    "layout": "layered",
+    "direction": "TB"
+  },
+  "software-stack": {
+    "layout": "layered",
+    "direction": "TB"
+  },
+  "model-architecture": {
+    "layout": "layered",
+    "direction": "LR"
+  },
+  "module-dependencies": {
+    "layout": "layered",
+    "direction": "TB"
+  },
+  "function-calls": {
+    "layout": "layered",
+    "direction": "TB"
+  },
+  "runtime-timeline": {
+    "layout": "timeline",
+    "direction": "LR"
+  }
+}

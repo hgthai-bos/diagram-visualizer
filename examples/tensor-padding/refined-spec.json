@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "tensor-padding",
+  "title": "Tensor tiling and padding",
+  "sources": ["Synthetic tensor tiling and padding example."],
+  "assumptions": ["One display scale applies to both axes. Tile indices advance in row-major order."],
+  "components": [
+    {
+      "kind": "tiled-tensor",
+      "id": "tensor",
+      "at": [180, 83],
+      "logical": [48, 80],
+      "tile": [32, 32],
+      "cellSize": 5.5,
+      "expected": {
+        "physical": [64, 96],
+        "tileGrid": [2, 3],
+        "totalTiles": 6,
+        "bottomPadding": 16,
+        "rightPadding": 16
+      }
+    },
+    { "kind": "annotation", "id": "valid-label", "at": [422, 192], "text": "valid data\n48×80", "align": "center", "size": 20, "color": "highlight" },
+    { "kind": "text", "id": "right-padding", "at": [664, 185], "text": "padding", "align": "center", "size": 22, "rotate": "counterclockwise" },
+    { "kind": "text", "id": "bottom-padding", "at": [444, 381], "text": "padding", "align": "center", "size": 22 },
+    {
+      "kind": "text",
+      "id": "footer",
+      "at": [444, 459],
+      "text": "logical 48×80 → physical 64×96",
+      "role": "title",
+      "align": "center"
+    }
+  ]
+}

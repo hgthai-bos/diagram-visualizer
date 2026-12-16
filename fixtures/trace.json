@@ -1,0 +1,38 @@
+{
+  "id": "trace-demo",
+  "title": "Observed intervals · synthetic run",
+  "templateVersion": "1.0.0",
+  "trace": {
+    "runId": "fixture-42",
+    "unit": "us",
+    "events": [
+      {
+        "id": "submit",
+        "label": "Submit",
+        "lane": "host",
+        "start": 0,
+        "duration": 3
+      },
+      {
+        "id": "copy",
+        "label": "Copy input",
+        "lane": "transfer",
+        "start": 4,
+        "duration": 4,
+        "after": [
+          "submit"
+        ]
+      },
+      {
+        "id": "execute",
+        "label": "Projection",
+        "lane": "accelerator",
+        "start": 10,
+        "duration": 7,
+        "inferredAfter": [
+          "copy"
+        ]
+      }
+    ]
+  }
+}

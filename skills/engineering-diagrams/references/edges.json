@@ -1,0 +1,67 @@
+{
+  "data_flow": {
+    "stroke": "ink",
+    "pattern": "solid",
+    "arrow": "end",
+    "width": 2
+  },
+  "execution_flow": {
+    "stroke": "ink",
+    "pattern": "solid",
+    "arrow": "end",
+    "width": 2,
+    "label_required": true
+  },
+  "control_flow": {
+    "stroke": "ink",
+    "pattern": "dashed",
+    "arrow": "end",
+    "width": 2
+  },
+  "synchronization": {
+    "stroke": "ink",
+    "pattern": "dashed",
+    "arrow": "end",
+    "width": 2,
+    "label_required": true
+  },
+  "dependency": {
+    "stroke": "ink",
+    "pattern": "dotted",
+    "arrow": "end",
+    "width": 1,
+    "label_required": true
+  },
+  "physical_link": {
+    "stroke": "ink",
+    "pattern": "solid",
+    "arrow": "none",
+    "width": 1
+  },
+  "bidirectional_data": {
+    "stroke": "ink",
+    "pattern": "solid",
+    "arrow": "both",
+    "width": 2
+  },
+  "annotation": {
+    "stroke": "ink",
+    "pattern": "dotted",
+    "arrow": "none",
+    "width": 1
+  },
+  "unverified": {
+    "stroke": "ink",
+    "pattern": "dotted",
+    "arrow": "end",
+    "width": 1,
+    "label_required": true
+  },
+  "feedback": {
+    "stroke": "ink",
+    "pattern": "dashed",
+    "arrow": "end",
+    "width": 2,
+    "legacy": true
+  }
+}

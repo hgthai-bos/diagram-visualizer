@@ -1,0 +1,77 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1e1e1e;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e0e4e9;
+  background: #f8f9fa;
+}
+
+.document-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.actions button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid #cbd1d7;
+  border-radius: 5px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.actions button:hover:not(:disabled) {
+  background: #e9eef4;
+}
+
+.actions button.save {
+  background: #e5effa;
+  border-color: #a2bad4;
+}
+
+.actions button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.status {
+  padding: 7px 16px;
+  border-top: 1px solid #e0e4e9;
+  font-size: 13px;
+}

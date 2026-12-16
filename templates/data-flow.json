@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "data-flow",
+  "title": "Data and control flow",
+  "assumptions": ["Illustrative transfer pipeline and readiness gate."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [59, 40], "text": "Data and control flow", "role": "title" },
+    { "kind": "ellipse", "id": "input", "at": [59, 158], "size": [135, 85], "semantic": "valid", "label": "Input" },
+    { "kind": "rounded-rectangle", "id": "transfer", "at": [267, 158], "size": [145, 85], "semantic": "movement", "label": "Transfer" },
+    { "kind": "diamond", "id": "ready", "at": [486, 128], "size": [170, 145], "semantic": "control", "label": "Ready?" },
+    { "kind": "rounded-rectangle", "id": "compute", "at": [743, 158], "size": [145, 85], "semantic": "compute", "label": "Compute" },
+    { "kind": "arrow", "id": "input-path", "points": [[201, 200], [260, 200]] },
+    { "kind": "arrow", "id": "check", "points": [[420, 200], [479, 200]] },
+    { "kind": "arrow", "id": "ready-path", "points": [[663, 200], [736, 200]], "label": "yes" },
+    { "kind": "orthogonal-connector", "id": "retry", "points": [[571, 281], [571, 344], [340, 344], [340, 251]] },
+    { "kind": "annotation", "id": "retry-label", "at": [452, 358], "text": "wait and recheck", "align": "center" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "memory-layout",
+  "title": "Memory address ranges",
+  "assumptions": ["Illustrative byte offsets shown as half-open intervals."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [65, 42], "text": "Memory address ranges", "role": "title" },
+    { "kind": "memory-region", "id": "allocated", "at": [66, 180], "size": [260, 88], "semantic": "physical", "label": "Allocated\n[0, 64) B", "labelSize": 18 },
+    { "kind": "memory-region", "id": "available", "at": [326, 180], "size": [260, 88], "semantic": "inactive", "label": "Available\n[64, 128) B", "labelSize": 18 },
+    { "kind": "dimension", "id": "capacity", "points": [[66, 140], [586, 140]], "label": "128 bytes" },
+    { "kind": "annotation", "id": "interval-note", "at": [66, 299], "text": "Byte offsets increase to the right." }
+  ]
+}

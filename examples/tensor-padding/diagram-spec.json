@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "tensor-padding",
+  "title": "Tensor tiling and padding",
+  "sources": ["Tensor tiling and padding acceptance specification supplied with the task."],
+  "assumptions": ["Tile indices start at zero and advance in row-major order. One display scale is used for both axes."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [210, 43], "text": "Tensor tiling and padding", "role": "title" },
+    {
+      "kind": "tiled-tensor",
+      "id": "tensor",
+      "at": [210, 168],
+      "logical": [48, 80],
+      "tile": [32, 32],
+      "cellSize": 6,
+      "expected": {
+        "physical": [64, 96],
+        "tileGrid": [2, 3],
+        "totalTiles": 6,
+        "bottomPadding": 16,
+        "rightPadding": 16
+      }
+    },
+    {
+      "kind": "legend",
+      "id": "legend",
+      "at": [835, 256],
+      "entries": [
+        { "label": "valid data 48×80", "semantic": "valid" },
+        { "label": "padding", "semantic": "padding" }
+      ]
+    },
+    {
+      "kind": "annotation",
+      "id": "padding-widths",
+      "at": [835, 337],
+      "text": "16 right columns\n16 bottom rows"
+    },
+    {
+      "kind": "annotation",
+      "id": "tile-count",
+      "at": [835, 439],
+      "text": "2 × 3 tile grid\n6 tiles of 32×32"
+    },
+    {
+      "kind": "text",
+      "id": "footer",
+      "at": [498, 587],
+      "text": "logical 48×80 → physical 64×96",
+      "align": "center"
+    }
+  ]
+}

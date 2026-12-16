@@ -1,0 +1,53 @@
+{
+  "standard_version": "1.0.0",
+  "colors": {
+    "canvas": "#FFFFFF",
+    "ink": "#1E1E1E",
+    "host": "#E9ECEF",
+    "sram": "#A5D8FF",
+    "dram": "#74C0FC",
+    "register": "#D0EBFF",
+    "tensor": "#FFC9C9",
+    "weight": "#F3D9FA",
+    "compute": "#B2F2BB",
+    "control": "#FFEC99",
+    "interconnect": "#D0BFFF",
+    "io": "#C3FAE8",
+    "unknown": "#E9ECEF",
+    "error": "#FA5252",
+    "highlight": "#E03131",
+    "paddingHatch": "#FFF5F5",
+    "tileFill": "#FFFFFF01",
+    "feedback": "#574C72"
+  },
+  "states": {
+    "padding": {
+      "pattern": "cross-hatch",
+      "label": "padding"
+    },
+    "inactive": {
+      "pattern": "dotted",
+      "label": "inactive"
+    },
+    "unknown": {
+      "pattern": "dotted",
+      "label": "unverified"
+    },
+    "error": {
+      "outline": "error",
+      "label": "error"
+    },
+    "active": {
+      "outline": "highlight",
+      "label": "active"
+    }
+  },
+  "legacy": {
+    "physical": "sram",
+    "valid": "tensor",
+    "padding": "tensor",
+    "movement": "interconnect",
+    "inactive": "unknown",
+    "annotation": "ink"
+  }
+}

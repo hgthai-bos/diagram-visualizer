@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "matmul-dataflow",
+  "title": "Multi-core matrix multiplication",
+  "assumptions": ["Synthetic 2×2 compute grid. Each core owns one 32×32 output block and handles the full K = 32 contraction. Panel delivery is shown as a logical relationship; a real interconnect route is unspecified."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [61, 39], "text": "Multi-core matrix multiplication", "role": "title" },
+    { "kind": "annotation", "id": "equation", "at": [61, 84], "text": "C [64×64] = A [64×32] × B [32×64]   ·   synthetic 2×2 core grid" },
+    { "kind": "text", "id": "a-title", "at": [132, 290], "text": "A · 64×32", "align": "center" },
+    { "kind": "text", "id": "b-title", "at": [500, 119], "text": "B · 32×64", "align": "center" },
+    { "kind": "text", "id": "c-title", "at": [976, 290], "text": "C · 64×64", "align": "center" },
+    {
+      "kind": "grid", "id": "a-panels", "at": [72, 340], "rows": 2, "columns": 1, "cell": [120, 120], "semantic": "valid",
+      "cells": [{ "label": "A₀\n32×32" }, { "label": "A₁\n32×32" }]
+    },
+    {
+      "kind": "grid", "id": "b-panels", "at": [380, 154], "rows": 1, "columns": 2, "cell": [120, 120], "semantic": "valid",
+      "cells": [{ "label": "B₀\n32×32" }, { "label": "B₁\n32×32" }]
+    },
+    {
+      "kind": "grid", "id": "core-grid", "at": [380, 340], "rows": 2, "columns": 2, "cell": [120, 120], "semantic": "compute", "dash": "solid",
+      "cells": [
+        { "label": "core 0\nA₀ × B₀" }, { "label": "core 1\nA₀ × B₁" },
+        { "label": "core 2\nA₁ × B₀" }, { "label": "core 3\nA₁ × B₁" }
+      ]
+    },
+    {
+      "kind": "grid", "id": "c-blocks", "at": [856, 340], "rows": 2, "columns": 2, "cell": [120, 120], "semantic": "physical",
+      "cells": [
+        { "label": "C₀₀\n32×32" }, { "label": "C₀₁\n32×32" },
+        { "label": "C₁₀\n32×32" }, { "label": "C₁₁\n32×32" }
+      ]
+    },
+    { "kind": "arrow", "id": "a-movement", "points": [[204, 460], [367, 460]], "label": "row panels", "labelOffset": 26 },
+    { "kind": "arrow", "id": "b-movement", "points": [[500, 281], [500, 332]], "label": "column panels", "labelSide": "right", "labelOffset": 75 },
+    { "kind": "arrow", "id": "c-movement", "points": [[634, 460], [844, 460]], "label": "write output blocks", "labelOffset": 26 },
+    { "kind": "annotation", "id": "interpretation", "at": [500, 615], "text": "Each core computes one output block over all 32 values of K.", "align": "center" }
+  ]
+}

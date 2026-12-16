@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "id": "pipeline",
+  "templateVersion": "1.0.0",
+  "title": "Synthetic worker pipeline",
+  "architecture": {
+    "id": "pipeline",
+    "scope": "synthetic",
+    "level": "overview"
+  },
+  "family": "data-flow",
+  "components": [
+    {
+      "id": "noc",
+      "type": "bus",
+      "label": "Input bus"
+    },
+    {
+      "id": "worker",
+      "type": "hardware-subsystem",
+      "direction": "TB",
+      "components": [
+        {
+          "id": "input-l1",
+          "type": "l1-sram"
+        },
+        {
+          "id": "compute",
+          "type": "compute"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "noc",
+      "to": "input-l1",
+      "label": "Input",
+      "kind": "data_flow",
+      "id": "ingress"
+    },
+    {
+      "from": "input-l1",
+      "to": "compute",
+      "label": "Read",
+      "kind": "data_flow",
+      "id": "flow-2"
+    }
+  ],
+  "assumptions": [
+    "Synthetic teaching example. No product topology or performance is implied."
+  ]
+}

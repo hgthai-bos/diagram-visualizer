@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "tensor-sharding",
+  "title": "Tensor sharding across 16 cores",
+  "assumptions": ["Illustrative 128×128 tensor and 4×4 core grid. Shards and cores both use row-major numbering. These are synthetic dimensions."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [60, 42], "text": "Tensor sharding across 16 cores", "role": "title" },
+    { "kind": "annotation", "id": "context", "at": [60, 89], "text": "Synthetic 4×4 core grid · one 32×32 shard per core" },
+    { "kind": "text", "id": "tensor-label", "at": [215, 146], "text": "Tensor 128×128", "align": "center" },
+    { "kind": "text", "id": "cores-label", "at": [722, 146], "text": "Core grid 4×4", "align": "center" },
+    { "kind": "container", "id": "tensor-frame", "at": [52, 185], "size": [326, 326], "semantic": "physical", "fill": "solid" },
+    { "kind": "rectangle", "id": "tensor-paper", "at": [61, 194], "size": [308, 308], "stroke": "canvas", "fill": "solid" },
+    {
+      "kind": "grid",
+      "id": "shards",
+      "at": [61, 194],
+      "rows": 4,
+      "columns": 4,
+      "cell": [77, 77],
+      "semantic": "valid",
+      "cells": [
+        { "label": "S0" }, { "label": "S1" }, { "label": "S2" }, { "label": "S3" },
+        { "label": "S4" }, { "label": "S5" }, { "label": "S6" }, { "label": "S7" },
+        { "label": "S8" }, { "label": "S9" }, { "label": "S10" }, { "label": "S11" },
+        { "label": "S12" }, { "label": "S13" }, { "label": "S14" }, { "label": "S15" }
+      ]
+    },
+    {
+      "kind": "arrow",
+      "id": "mapping",
+      "points": [[392, 344], [545, 344]],
+      "label": "row-major mapping",
+      "labelOffset": 27
+    },
+    {
+      "kind": "grid",
+      "id": "cores",
+      "at": [568, 194],
+      "rows": 4,
+      "columns": 4,
+      "cell": [77, 77],
+      "semantic": "compute",
+      "dash": "solid",
+      "cells": [
+        { "label": "C0" }, { "label": "C1" }, { "label": "C2" }, { "label": "C3" },
+        { "label": "C4" }, { "label": "C5" }, { "label": "C6" }, { "label": "C7" },
+        { "label": "C8" }, { "label": "C9" }, { "label": "C10" }, { "label": "C11" },
+        { "label": "C12" }, { "label": "C13" }, { "label": "C14" }, { "label": "C15" }
+      ]
+    },
+    { "kind": "annotation", "id": "map-rule", "at": [468, 545], "text": "Sᵢ → Cᵢ, where i = 4 × row + column", "align": "center" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "SKETCH": {
+    "roughness": 1,
+    "font_role": "handwritten",
+    "fill": "hachure",
+    "corner": "rounded",
+    "routing": "orthogonal_preferred",
+    "font": "Excalifont"
+  },
+  "TECHNICAL": {
+    "roughness": 0,
+    "font_role": "sans_serif",
+    "fill": "solid",
+    "corner": "square",
+    "routing": "orthogonal",
+    "font": "Nunito"
+  }
+}

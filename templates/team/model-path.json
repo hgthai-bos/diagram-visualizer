@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "id": "model-path",
+  "templateVersion": "1.0.0",
+  "title": "Projection and activation",
+  "architecture": {
+    "id": "model-path",
+    "scope": "synthetic",
+    "level": "overview"
+  },
+  "family": "model-architecture",
+  "components": [
+    {
+      "id": "features",
+      "type": "tensor",
+      "label": "Features",
+      "shape": [
+        8,
+        32
+      ]
+    },
+    {
+      "id": "weights",
+      "type": "weight",
+      "shape": [
+        32,
+        16
+      ]
+    },
+    {
+      "id": "product",
+      "type": "matrix-engine",
+      "label": "Projection",
+      "shape": [
+        8,
+        16
+      ]
+    },
+    {
+      "id": "activation",
+      "type": "vector-engine",
+      "label": "ReLU",
+      "shape": [
+        8,
+        16
+      ]
+    },
+    {
+      "id": "result",
+      "type": "tensor",
+      "label": "Output",
+      "shape": [
+        8,
+        16
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "features",
+      "to": "product",
+      "label": "Input",
+      "kind": "data_flow"
+    },
+    {
+      "from": "weights",
+      "to": "product",
+      "label": "Weights",
+      "kind": "data_flow"
+    },
+    {
+      "from": "product",
+      "to": "activation",
+      "label": "Logits",
+      "kind": "data_flow"
+    },
+    {
+      "from": "activation",
+      "to": "result",
+      "label": "Values",
+      "kind": "data_flow"
+    }
+  ],
+  "assumptions": [
+    "Synthetic teaching example. No product topology or performance is implied."
+  ]
+}

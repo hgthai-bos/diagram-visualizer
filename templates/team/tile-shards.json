@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "id": "tile-shards",
+  "templateVersion": "1.0.0",
+  "title": "Tiled tensor and output shards",
+  "architecture": {
+    "id": "tile-shards",
+    "scope": "synthetic",
+    "level": "overview"
+  },
+  "family": "tensor-tiling",
+  "components": [
+    {
+      "id": "input",
+      "type": "tensor",
+      "logical": [
+        48,
+        80
+      ],
+      "tile": [
+        32,
+        32
+      ],
+      "label": "Input tensor"
+    },
+    {
+      "id": "output",
+      "type": "group",
+      "label": "Column shards",
+      "direction": "TB",
+      "components": [
+        {
+          "id": "left",
+          "type": "shard",
+          "label": "Columns 0–39",
+          "shape": [
+            48,
+            40
+          ]
+        },
+        {
+          "id": "right",
+          "type": "shard",
+          "label": "Columns 40–79",
+          "shape": [
+            48,
+            40
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "input",
+      "to": "output",
+      "label": "Split valid data",
+      "kind": "data_flow"
+    }
+  ],
+  "assumptions": [
+    "Synthetic teaching example. No product topology or performance is implied."
+  ],
+  "columns": 2
+}

@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "id": "address-map",
+  "templateVersion": "1.0.0",
+  "title": "Scratchpad address map",
+  "architecture": {
+    "id": "address-map",
+    "scope": "synthetic",
+    "level": "overview"
+  },
+  "family": "memory-address-map",
+  "components": [
+    {
+      "id": "local",
+      "type": "memory-layout",
+      "label": "Local SRAM",
+      "baseAddress": 4096,
+      "regions": [
+        {
+          "id": "config",
+          "label": "Configuration",
+          "bytes": 256,
+          "semantic": "control"
+        },
+        {
+          "id": "input",
+          "label": "Input tiles",
+          "bytes": 1024,
+          "semantic": "tensor"
+        },
+        {
+          "id": "filters",
+          "label": "Weights",
+          "bytes": 512,
+          "semantic": "weight"
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "assumptions": [
+    "Synthetic teaching example. No product topology or performance is implied."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "strokeWidth": 1.75,
+  "opacity": 100,
+  "fonts": {
+    "title": 28,
+    "body": 20,
+    "annotation": 17
+  },
+  "tileStroke": "dashed",
+  "tileStrokeWidth": 1.65,
+  "tileOutlineInset": 4,
+  "tensorFrameMargin": 7,
+  "tensorFrameRadius": 18,
+  "dimension": {
+    "strokeWidth": 1.65,
+    "tensorColumnOffset": 34,
+    "tensorRowOffset": 105,
+    "labelOffset": 18
+  },
+  "legend": {
+    "rowHeight": 31,
+    "swatch": [
+      24,
+      18
+    ],
+    "gap": 10
+  },
+  "export": {
+    "padding": 24,
+    "pngScale": 3
+  }
+}

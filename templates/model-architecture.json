@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "model-architecture",
+  "title": "Model architecture",
+  "assumptions": ["Schematic sequence model. B is batch size, T is sequence length, C is input width, D is hidden width, and V is output width."],
+  "components": [
+    { "kind": "text", "id": "title", "at": [60, 45], "text": "Model architecture", "role": "title" },
+    { "kind": "rectangle", "id": "input", "at": [60, 152], "size": [133, 100], "semantic": "valid", "label": "Input\n[B, T, C]", "labelSize": 17 },
+    { "kind": "rounded-rectangle", "id": "projection", "at": [265, 152], "size": [169, 100], "semantic": "compute", "label": "Projection\nC → D", "labelSize": 17 },
+    { "kind": "container", "id": "model", "at": [506, 127], "size": [246, 150] },
+    { "kind": "annotation", "id": "model-label", "at": [629, 137], "text": "Model block", "align": "center" },
+    { "kind": "rounded-rectangle", "id": "head", "at": [536, 175], "size": [186, 74], "semantic": "compute", "label": "Head · D → V", "labelSize": 17 },
+    { "kind": "rectangle", "id": "output", "at": [826, 152], "size": [133, 100], "semantic": "valid", "label": "Output\n[B, T, V]", "labelSize": 17 },
+    { "kind": "arrow", "id": "input-data", "points": [[199, 202], [258, 202]] },
+    { "kind": "arrow", "id": "hidden-data", "points": [[441, 202], [500, 202]] },
+    { "kind": "arrow", "id": "output-data", "points": [[759, 202], [820, 202]] }
+  ]
+}

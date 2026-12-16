@@ -1,0 +1,6 @@
+interface:
+  display_name: "Engineering Diagrams"
+  short_description: "Draw and revise technical diagrams in local Excalidraw"
+  default_prompt: "Use $engineering-diagrams to draw this architecture from the supplied facts."
+policy:
+  allow_implicit_invocation: true
