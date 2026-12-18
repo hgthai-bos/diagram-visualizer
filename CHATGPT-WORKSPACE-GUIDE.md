@@ -24,7 +24,7 @@ A diagram link identifies a record. It never grants another person access to tha
 
 ### Evidence and modes
 
-**FAST** is the default for supplied facts. The Skill translates general requests into v2 graphs using the existing catalog. The editor's **New diagram** form also accepts simple English or Vietnamese chains, such as `From DRAM through DMA to L1`. More complex views use structured graphs through the plugin.
+**STANDARD** is the hosted default for supplied facts. Use **FAST** for quick sketches and simple layouts or **DEEP** for complex or publication-quality views. The separate local Codex workflow still defaults to FAST. The Skill translates general requests into v2 graphs using the existing catalog. The editor's **New diagram** form also accepts simple English or Vietnamese chains, such as `From DRAM through DMA to L1`. More complex views use structured graphs through the plugin.
 
 For **SOURCE** or **TRACE**, start in **Authorize evidence** in the private editor. Use only files approved for this workspace. Remove secrets, choose the mode, enter the requested details, select the files and confirm authorization. Give ChatGPT the resulting evidence ID within 15 minutes. The ID is scoped to your account and mode. Files are processed by the Site. Derived labels, filenames, line references and runtime facts can be stored in revisions and returned in chat. Test the pilot with synthetic content only.
 
@@ -38,7 +38,7 @@ For **SOURCE** or **TRACE**, start in **Authorize evidence** in the private edit
 ]}
 ```
 
-REVIEW, STANDARD, DEEP, Python source analysis and local caches remain available through the existing Codex workflow. The Web pilot exposes FAST, SOURCE and TRACE.
+Choose a mode under **New diagram**. FAST tries up to three arrangements, STANDARD up to five and DEEP up to seven. A clean result can end the search early. Choose **Review layout** for the current canvas, or ask for REVIEW on the saved revision. Both preserve manual edits. Python analysis and personal caches stay local. The [layout rules](skills/engineering-diagrams/references/layout-quality.md) are packaged with the hosted Skill. See the [comparison procedure](workspace/quality/README.md).
 
 ### Common issues
 

@@ -2,7 +2,8 @@ import "../../web/engine.mjs";
 import {renderExport,serialize,asScene} from "../../web/sdk.mjs";
 import {applyProfile} from "../../lib/profile-edit.mjs";
 import {layoutSemantic} from "../../lib/semantic-layout.mjs";
-import {validateScene, validateExports} from "../../lib/validate.mjs";
+import {compileGraph} from "../../lib/compile-graph.mjs";
+import {validateExports} from "../../lib/validate.mjs";
 import fills from "virtual:engineering-fills";
 
 const engine=window.engineeringVisualization;
@@ -24,9 +25,7 @@ export async function changeStyle(scene,spec,profile){
 export async function materialize(doc) {
   let scene=doc.scene;
   if(!scene){
-    const layout=await layoutSemantic(doc.spec,engine.measure,fills);
-    scene=await engine.compile(layout.elements,doc.profile);
-    validateScene(scene,fills,layout,{checkCollisions:false});
+    scene=(await compileGraph(doc.spec,engine,fills,doc.profile,doc.mode)).scene;
   }else if(doc.profile!==doc.nativeProfile) {
     scene=await changeStyle(scene,doc.spec,doc.profile);
   }

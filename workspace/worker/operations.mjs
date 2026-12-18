@@ -1,11 +1,12 @@
+import {layoutQuality} from "../../lib/layout-quality.mjs";
 import {z} from "zod";
 import style, {library, edges, layouts, profiles, tokens} from "../../lib/standard.mjs";
 import {requireValue, Problem} from "./store.mjs";
 import {inputs, newDocument, parsed, nativeSave, history, authorize, checkedScene} from "./inputs.mjs";
 
 const descriptions = {
-  generate_diagram: "Create an editable engineering diagram. Return editorUrl immediately. Default fast. For source or trace use an evidenceId explicitly authorized in the Site, omit spec.",
-  get_diagram: "Read one owned graph and up to 50 current native element summaries. Pending changes apply when opened. Keep its revision for writes.",
+  generate_diagram: "Create an editable engineering diagram. Return the authenticated editorUrl immediately. Default standard. Use fast for quick or simple diagrams and deep for complex or publication-quality layouts. For source or trace use an evidenceId explicitly authorized in the Site, omit spec.",
+  get_diagram: "Read one owned graph and up to 50 current native element summaries. Pending changes apply when opened. Keep its revision for writes. Pass mode review for read-only geometry checks on saved native elements.",
   update_diagram: "Queue targeted native edits or a profile change against the latest revision. Open editorUrl to apply them with browser font metrics.",
   save_revision: "Checkpoint the latest saved state or copy a prior restoreRevision into a new head. Browser-only unsaved changes require Save revision in the editor.",
   export_diagram: "Get an authenticated export link pinned to a saved revision. The browser renders and downloads the file when the owner opens the link.",
@@ -42,7 +43,11 @@ export async function callTool(db, origin, name, args, browser=false) {
       const elements=scene?.elements.filter(e=>!e.isDeleted) || [];
       const excerpt=elements.slice(a.offset,a.offset+50).map(({id,type,text,x,y,locked})=>
         ({id,type,text:text?.slice(0,220),x,y,locked}));
-      return {...metadata(row,origin,null,!!revision),spec,changes,elements:excerpt,
+      const review=a.mode==="review"?{review:scene?
+        {scope:"Last saved native elements",pending:!!changes.length||row.document.profile!==row.document.nativeProfile,
+          ...layoutQuality(spec,scene)}:
+        {scope:"Specification only",message:"Open and save a native revision to review geometry."}}:{};
+      return {...metadata(row,origin,null,!!revision),...review,spec,changes,elements:excerpt,
         elementCount:elements.length,history:await db.history(diagramId)};
     }
     case "list_my_diagrams": return {items:await db.list(a.offset)};

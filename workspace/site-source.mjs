@@ -12,7 +12,7 @@ const selection=[
   ...["start.mjs","editor.jsx","editor.css","diagram.mjs"].map(n=>"workspace/client/"+n),
   ...["index","inputs","operations","store"].map(n=>"workspace/worker/"+n+".mjs"),
   ...["adapters/source-core","adapters/trace","semantic/normalize","spec","project","standard",
-    "layout","orthogonal-routing","semantic-layout","tiling","profile-edit","revision","native-scene","validate"]
+    "layout","orthogonal-routing","layout-quality","layer-order","compile-graph","semantic-layout","tiling","profile-edit","revision","native-scene","validate"]
     .map(n=>"lib/"+n+".mjs"),
   "web/engine.mjs","web/sdk.mjs",
   ...["components","edges","profiles","design-tokens","layouts"].map(n=>"skills/engineering-diagrams/references/"+n+".json"),

@@ -1,5 +1,5 @@
 import { convertToExcalidrawElements, exportToCanvas, newElementWith, restoreElements, ROUNDNESS, FONT_FAMILY } from "@excalidraw/excalidraw";
-import { asScene, engineeringFont, renderExport, serialize } from "./sdk.mjs";
+import { asScene, renderExport, serialize } from "./sdk.mjs";
 import style, { profiles } from "../lib/standard.mjs";
 
 const fontCache = new Map();
@@ -49,14 +49,21 @@ function wrapLine(line, limit, width) {
 }
 
 async function measure(labels) {
-  await loadEngineeringFont(labels.map(({ text }) => text).join(""));
-  const context = document.createElement("canvas").getContext("2d");
-  return labels.map(({ text, fontSize, wrapAt }) => {
-    if (!text) return { text: "", width: 0, height: 0 };
-    context.font = `${fontSize}px "${style.font}", Xiaolai, sans-serif`;
-    const wrapped = text.split("\n").map((line) => wrapLine(line, wrapAt, (sample) => context.measureText(sample).width)).join("\n");
-    const [native] = convertToExcalidrawElements([{ type: "text", text: wrapped, x: 0, y: 0, fontSize, fontFamily: engineeringFont }]);
-    return { text: wrapped, width: native.width, height: native.height };
+  // Use a common envelope, so switching profile cannot clip text, rerank
+  // siblings or change the topology. Wrapping respects both SDK fonts.
+  const fonts = [...new Set(Object.values(profiles).map(profile => profile.font))];
+  const glyphs = labels.map(({text}) => text).join("");
+  await Promise.all(fonts.map(font => loadEngineeringFont(glyphs,font)));
+  const contexts=fonts.map(()=>document.createElement("canvas").getContext("2d"));
+  return labels.map(({text,fontSize,wrapAt})=>{
+    if(!text)return {text:"",width:0,height:0};
+    contexts.forEach((context,i)=>{context.font=fontSize+'px "' +fonts[i]+'", Xiaolai, sans-serif'});
+    const width=sample=>Math.max(...contexts.map(ctx=>ctx.measureText(sample).width));
+    const wrapped=text.split("\n").map(line=>wrapLine(line,wrapAt,width)).join("\n");
+    const sizes=convertToExcalidrawElements(fonts.map(font=>({
+      type:"text",text:wrapped,x:0,y:0,fontSize,fontFamily:FONT_FAMILY[font]
+    })));
+    return {text:wrapped,width:Math.max(...sizes.map(e=>e.width)),height:Math.max(...sizes.map(e=>e.height))};
   });
 }
 

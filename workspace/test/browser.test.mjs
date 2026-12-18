@@ -107,6 +107,14 @@ test("browser editing, parity with the local compiler, profile change, history a
     await p.reload();await ready();
     const saved=await run("get_diagram",{diagramId:moved.diagramId});
     assert.equal(saved.elements.find(e=>e.id===shifted.id).x,shifted.x);
+    await button("Review layout").click();
+    await p.getByRole("heading",{name:"Layout review"}).waitFor();
+    await p.locator("dialog").getByRole("button",{name:"Close"}).click();
+    const review=await run("get_diagram",{diagramId:moved.diagramId,mode:"review"});
+    assert.equal(review.review.scope,"Last saved native elements");
+    assert.equal(review.review.metrics.bindingErrors,0);
+    assert.equal(review.revision,saved.revision);
+    assert.deepEqual(review.elements,saved.elements);
     const heading=saved.elements.find(e=>e.text===sample.title);
     const pending=await run("update_diagram",{...pointer(saved),changes:[{id:heading.id,set:{text:"Edited pipeline"}}]});
     assert.equal(pending.state,"apply_on_open");
@@ -184,9 +192,12 @@ test("the private editor accepts a Vietnamese chain and grants browser-selected 
   await click("New diagram");
   await p.locator('input[name="title"]').fill("Truyền dữ liệu");
   await p.locator('textarea[name="flow"]').fill("Từ DRAM qua DMA đến L1");
+  assert.equal(await p.locator('select[name="mode"]').inputValue(),"standard");
+  await p.locator('select[name="mode"]').selectOption("deep");
   await click("Create diagram");
   await p.locator("canvas.interactive").waitFor();
   assert.equal((await run("list_my_diagrams")).items[0].title,"Truyền dữ liệu");
+  assert.equal((await run("get_diagram",{diagramId:(await run("list_my_diagrams")).items[0].diagramId})).mode,"deep");
   const files=[
     ["source","example.cpp","void run() {}"],
     ["trace","example.json",JSON.stringify({runId:"demo",unit:"ms",events:[

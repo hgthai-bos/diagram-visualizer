@@ -1,4 +1,5 @@
 import React, {useEffect,useRef,useState} from "react";
+import {layoutQuality} from "../../lib/layout-quality.mjs";
 import {createRoot} from "react-dom/client";
 import {Excalidraw, MainMenu} from "@excalidraw/excalidraw";
 import {request, snapshot, download, materialize, changeStyle} from "./diagram.mjs";
@@ -66,6 +67,7 @@ function Editor(){
   const [historyRows,setHistory]=useState([]),[collapsed,collapse]=useState(window.innerWidth<850);
   const [exporting,showExport]=useState(false),[more,setMore]=useState(false);
   const last=useRef(null),fitted=useRef(false),inFlight=useRef(false);
+  const [audit,setAudit]=useState(null);
   const doc=row?.document;
   const pinned=!!row?.pinned;
   const editorKey=row?.key;
@@ -102,8 +104,8 @@ function Editor(){
     }else if(pending&&!revision)setMessage("Save revision to keep the editable canvas.");
   }
   function select(id,rev){if(canLeave())run(()=>open(id,rev))}
-  async function generate(spec){
-    const data=await request("generate_diagram",{spec,profile});
+  async function generate(spec,mode="standard"){
+    const data=await request("generate_diagram",{spec,profile,mode});
     await recent();await open(data.diagramId);
   }
   function example(s){if(canLeave())run(()=>generate(s))}
@@ -156,7 +158,7 @@ function Editor(){
   }
   function create(e){
     e.preventDefault();const data=new FormData(e.target);
-    if(canLeave())run(()=>generate({id:"data-flow",title:data.get("title"),version:2,flow:data.get("flow")}));
+    if(canLeave())run(()=>generate({id:"data-flow",title:data.get("title"),version:2,flow:data.get("flow")},data.get("mode")));
   }
   const formatButtons=["svg","png","excalidraw"];
   const notice=error?<div role="alert">{error}</div>:null;
@@ -209,8 +211,15 @@ function Editor(){
         </div>}
       </div>
       <footer className="statusbar"><span role="status">{busy?"Working…":message||"Drag to edit · Hold Space to pan"}</span>
-        {api&&<button onClick={()=>fit(api)}><Icon name="frame"/>Fit canvas</button>}</footer>
+        {api&&<div><button onClick={()=>{setAudit(layoutQuality(doc.spec,snapshot(api)));setModal("audit")}}>Review layout</button>
+        <button onClick={()=>fit(api)}><Icon name="frame"/>Fit canvas</button></div>}</footer>
     </section>
+    {modal==="audit"&&<Dialog title="Layout review" close={close}>
+      <p>Current canvas · {audit.hard} geometry errors · {audit.conflicts} routing conflicts</p>
+      <p>{audit.metrics.bends} bends · {audit.metrics.crossings} crossings · {audit.metrics.sharedPixels} px of shared paths</p>
+      {audit.findings.length?<ul>{audit.findings.map((f,i)=><li key={i}>{f}</li>)}</ul>:<p>No layout issues detected.</p>}
+      <small>Review leaves your elements and revision history unchanged.</small>
+    </Dialog>}
     {modal==="history"&&<Dialog title="Revision history" close={close}>
       {notice}<p>Opening an older version keeps the latest one intact.</p>
       {pinned&&historyRows[0]?.revision!==row.revision&&<button className="primary" disabled={busy} onClick={()=>run(restore)}>Restore as new revision</button>}
@@ -220,6 +229,8 @@ function Editor(){
     </Dialog>}
     {modal==="create"&&<Dialog title="New data flow" close={close}>
       <form onSubmit={create}><label>Diagram title<input required name="title" maxLength={150} defaultValue="Memory transfer"/></label>
+        <label>Layout search<select name="mode" defaultValue="standard"><option value="fast">FAST · quick preview</option>
+          <option value="standard">STANDARD · full checks</option><option value="deep">DEEP · compare more layouts</option></select></label>
         <label>Flow<textarea name="flow" required defaultValue="From DRAM through DMA to L1 SRAM" maxLength={500}/></label>
         <p>Use a chain of registered roles, for example “Từ DRAM qua DMA đến L1”. Ask the ChatGPT plugin for more complex layouts.</p>
         {notice}<button className="primary" disabled={busy}>Create diagram</button>

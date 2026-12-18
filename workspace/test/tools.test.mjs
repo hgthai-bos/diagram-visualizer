@@ -19,12 +19,33 @@ function post(path,user,data={},extra={}){
     "x-diagram-client":"editor",...(user?{"oai-authenticated-user-id":user}:{}),...extra},body:JSON.stringify(data)});
 }
 const create=()=>tool(mf,"alice","generate_diagram",{spec});
+
+test("layout modes preserve evidence grants, ownership and revision boundaries",async()=>{
+  const user="quality-validation";
+  for(const mode of ["fast","standard","deep"]){
+    const doc=await tool(mf,user,"generate_diagram",{spec,mode});
+    assert.equal(doc.mode,mode);
+    const review={...pointer(doc),mode:"review"};
+    const result=await tool(mf,user,"get_diagram",review);
+    assert.equal(result.review.scope,"Specification only");
+    assert.equal(result.revision,doc.revision);
+    await assert.rejects(tool(mf,"someone-else","get_diagram",review),/not found/);
+    await assert.rejects(tool(mf,user,"generate_diagram",{mode,spec,evidenceId:doc.diagramId}));
+    for(const key of ["source","trace","evidence"]){
+      await assert.rejects(tool(mf,user,"generate_diagram",{mode,spec:{...spec,[key]:[{}]}}));
+    }
+  }
+  for(const mode of ["source","trace","review"])await assert.rejects(tool(mf,user,"generate_diagram",{mode,spec}));
+});
 const pointer=({diagramId,revision})=>({diagramId,revision});
 
 test("stateless MCP discovery exposes exactly the approved tools and the existing standard",async()=>{
   assert.deepEqual((await rpc(mf,"alice","server/discover")).supportedVersions,["2026-07-28"]);
   const {tools}=await rpc(mf,"alice","tools/list");
   assert.deepEqual(tools.map(t=>t.name).sort(),[...names].sort());
+  const generation=tools.find(t=>t.name==="generate_diagram");
+  assert.equal(generation.inputSchema.properties.mode.default,"standard");
+  assert.match(generation.description,/Default standard/);
   for(const {inputSchema,annotations} of tools){
     assert.equal(inputSchema.additionalProperties,false);
     assert.equal(annotations.openWorldHint,false);
@@ -75,7 +96,7 @@ test("English and Vietnamese chains and three synthetic templates match local no
   const normalized=[];
   for(const sample of [spec,vi,...templates]){
     const created=await tool(mf,"alice","generate_diagram",{spec:sample});
-    assert.equal(created.profile,"SKETCH");assert.equal(created.mode,"fast");
+    assert.equal(created.profile,"SKETCH");assert.equal(created.mode,"standard");
     const saved=await tool(mf,"alice","get_diagram",pointer(created));
     assert.deepEqual(saved.spec,parseSpec(sample));
     normalized.push(saved.spec);

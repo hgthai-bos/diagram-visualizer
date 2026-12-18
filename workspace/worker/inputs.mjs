@@ -24,13 +24,13 @@ const patch = z.strictObject({
 const fields = {diagramId: id, revision};
 const read = {diagramId: id, revision: revision.optional()};
 const spec = z.record(z.string(), z.unknown()).describe(
-  "A v2 semantic graph with id, title, family, components [{id,type,label?}] and relationships [{from,to,kind?}], " +
+  "A v2 semantic graph with id, title, family, components [{id,type,label?,layer?,ports?,components?}] and relationships [{from,to,kind?,sourcePort?,targetPort?}], " +
   "or {version:2,id,title,flow} for a simple English or Vietnamese chain. Families: " +
   Object.keys(layouts).join(", ") + ". Roles: " + Object.keys(library).join(", ") + ". Edges: " + Object.keys(edges).join(", "));
 export const inputs = {
   generate_diagram: z.strictObject({spec:spec.optional(), profile:profile.default("SKETCH"),
-    mode:z.enum(["fast","source","trace"]).default("fast"), evidenceId:id.optional()}),
-  get_diagram: z.strictObject({...read, offset:z.int().min(0).max(1600).default(0)}),
+    mode:z.enum(["fast","standard","deep","source","trace"]).default("standard"), evidenceId:id.optional()}),
+  get_diagram: z.strictObject({...read, mode:z.literal("review").optional(), offset:z.int().min(0).max(1600).default(0)}),
   update_diagram: z.strictObject({...fields, changes:z.array(patch).min(1).max(50).optional(), profile:profile.optional()}),
   save_revision: z.strictObject({...fields, restoreRevision:revision.optional()}),
   export_diagram: z.strictObject({...read, format:z.enum(["svg","png","excalidraw"])}),
@@ -67,9 +67,9 @@ function graph(raw) {
 }
 
 export async function newDocument(db, {mode,profile,spec,evidenceId}) {
-  if (mode === "fast") {
+  if (["fast","standard","deep"].includes(mode)) {
     requireValue(spec && !evidenceId && !spec.sources?.length && !spec.source && !spec.trace && !spec.evidence?.length,
-      "FAST takes only a supplied graph. Use a private evidence grant for SOURCE or TRACE.");
+      "FAST, STANDARD and DEEP take only a supplied graph. Use a private evidence grant for SOURCE or TRACE.");
     spec = graph(spec);
   } else {
     requireValue(evidenceId && !spec, "Use only the authorized evidenceId in SOURCE or TRACE.", 403);
