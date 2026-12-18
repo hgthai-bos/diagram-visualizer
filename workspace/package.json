@@ -1,0 +1,22 @@
+{
+  "name": "engineering-diagrams-sites",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "preview": "node local/preview.mjs",
+    "plugin": "node plugin-package.mjs",
+    "source": "node site-source.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "4.20260730.0",
+    "fflate": "0.8.4"
+  },
+  "overrides": {
+    "sharp": "0.35.6",
+    "undici": "7.30.5",
+    "ws": "8.23.3"
+  }
+}

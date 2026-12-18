@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Layout review · Engineering Diagram Toolkit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#14253b;font:15px/1.48 system-ui,sans-serif}
+main,header,nav>div{width:min(1510px,94%);margin:auto}header{padding:36px 0 25px}
+header>div,.tools,.pair,.row,footer,.key{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(30px,4.1vw,52px);line-height:1.1;letter-spacing:-.055em;margin:10px 0 12px}
+h2{font-size:clamp(20px,2.3vw,27px);letter-spacing:-.038em}h3{font-size:15px}
+small,.key,figcaption,footer,nav{font-size:13px}small,p,figcaption,footer{color:#4c5e73}
+.key,.id{font:600 12px ui-monospace,monospace;color:#186354;letter-spacing:.075em;text-transform:uppercase}
+.key span:first-child:before{content:"";display:inline-block;width:11px;height:11px;background:#168369;border-radius:50%;margin-right:9px}
+a{color:#134c94;text-underline-offset:3px;font-weight:550}
+nav{background:#fff;position:sticky;top:0;z-index:2;border-block:1px solid #d8e0e7}
+.tools{padding:12px 0}.tools label,.links,form{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+button,select{color:inherit;border:1px solid #c6d1dd;background:white;border-radius:7px;padding:8px 12px;font:600 13px system-ui;cursor:pointer}
+button[aria-pressed=true],.close{background:#17384b;border-color:#17384b;color:#fff}
+:is(button,a,select):focus-visible{outline:3px solid #e59221;outline-offset:4px}button:hover,select:hover{border-color:#197562}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:25px 0 9px}
+.metrics div{background:#e5ecee;border-radius:8px;padding:14px 20px;display:grid;gap:4px}
+.metrics b{font-size:clamp(21px,2.6vw,31px);letter-spacing:-.05em;font-weight:600;line-height:1.2}.metrics strong{color:#096553}
+section{margin:34px 0 52px;scroll-margin-top:85px}section>p{margin:4px 0 17px}.id{margin-bottom:4px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+figure{border:1px solid #d6dfe6;border-radius:11px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+figure .row{padding:14px 18px;border-bottom:1px solid #e7ebee}
+figure:last-child h3{color:#0c715d}.art{cursor:zoom-in;padding:12px;width:100%;height:clamp(250px,24vw,370px);border:0;display:block}
+.art img{width:100%;height:100%;object-fit:contain}.art:hover{background:#f4f9fc}
+.fail{padding:28px;flex:1;display:grid;align-content:center;background:#fff8f0;color:#8f4418}
+figcaption,figure footer{padding:12px 18px;border-top:1px solid #e6eaed}figcaption{margin-top:auto;font-variant-numeric:tabular-nums}
+footer{gap:10px}footer .links{gap:15px}main>footer{padding:24px 0 40px;border-top:1px solid #cfd8e1}
+dialog{border:0;padding:0;width:95vw;height:92vh;border-radius:12px;color:inherit}
+dialog::backdrop{background:#13283ad9}dialog .row{padding:12px;border-bottom:1px solid #ddd}
+#zoom{overflow:auto;height:calc(100% - 70px);display:grid}#zoom img{display:block;margin:auto;max-height:100%;max-width:100%;min-width:0;cursor:zoom-in}
+#zoom.full img{max-height:none;max-width:none;cursor:zoom-out}
+@media(max-width:860px){.pair,.metrics{grid-template-columns:1fr 1fr}.tools{justify-content:flex-start}.art{height:240px}.tools label{font-size:0;gap:0}}
+@media(max-width:680px){.pair{grid-template-columns:1fr}nav{position:static}.metrics div{padding:12px}header{padding-top:22px}.tools{gap:9px}.row{gap:6px}select,button{padding:8px}.links{gap:10px}section{margin-bottom:35px}.tools label{font-size:13px;gap:7px}.art{height:245px}dialog h3{font-size:12px;max-width:58%}}
+</style></head>
+<body><header><div class="key"><span>Engineering Diagram Toolkit</span><span>Layout study &nbsp; / &nbsp; 06 cases</span></div>
+<h1>Follow the signal</h1>
+<div><p>Six synthetic graphs, two visual profiles and one shared engine. Select a drawing to inspect the full render.</p>
+<div class="links"><a href="REPORT.md">Technical report</a><a href="metrics.json">Raw metrics</a></div></div>
+<div class="metrics" id="metrics"></div><small id="sample"></small></header>
+<nav aria-label="Gallery settings"><div class="tools">
+<form><button type="button" aria-pressed="true">TECHNICAL</button><button type="button" aria-pressed="false">SKETCH</button></form>
+<label>Renderer <select id="route"><option value="site">Site · isolated</option><option value="local">Local Codex</option></select></label>
+<label>Compare with <select id="ref"><option value="before">Baseline</option><option value="elk">ELK.js 0.12.2</option></select></label>
+<label>Jump to <select id="jump"><option value="">All six cases</option></select></label>
+</div></nav><main><div id="cards"></div><aside><h2>When a retry helps</h2><p>Separate DEEP stress tests. Select a link to inspect the best route and any remaining conflicts.</p><div id="stress"></div></aside><footer><span>Excalidraw native scenes · FAST · Isolated browser run · Synthetic data</span><a href="#">Back to top ↑</a></footer></main>
+<dialog><div class="row"><h3></h3><div><button id="scale">Actual size</button> <button class="close">Close</button></div></div><div id="zoom"><img alt=""></div></dialog>
+<script>
+const {rows,stress}=__ROWS__,q=s=>document.querySelector(s),dialog=q("dialog"),zoom=q("#zoom");
+const notes={
+ branches:"The three gain stages follow their matching colour planes. Each output has its own arrowhead.",
+ fan:"Follow the four feature paths from the input tensor to the fusion block.",
+ feedback:"Credits return on the inner lane. The interrupt travels around it on the outer lane.",
+ ports:"Read A and Read B use independent pins. The dashed control path carries configuration.",
+ nested:"The queue addresses two cores inside the cluster. The return path stays outside the accelerator.",
+ labels:"Follow the dotted calibration dependency below the main data path. Long labels use both fonts’ measured bounds."
+};
+let profile="TECHNICAL";
+const link=(label,url)=>`<a href="${url}">${label}</a>`;
+function panel(row,v,heading,source){
+ const m=v.metrics,href=v.stem;
+ const body=m?`<button class="art" data-target="${href}.png" aria-label="Inspect ${row.title} · ${heading}"><img alt="${row.title} · ${heading}" src="${href}.png"></button>
+ <figcaption>${m.crossings} crossings &nbsp; · &nbsp; ${m.sharedPairs} shared pairs &nbsp; · &nbsp; ${m.congestion} crowded &nbsp; · &nbsp; ${m.bends} bends &nbsp; · &nbsp; ${Math.round(m.length).toLocaleString("en-US")} px routed</figcaption>`:
+ `<div class="fail"><b>No editable scene</b><p>${v.error}</p></div><figcaption>Excluded from matched geometry and latency totals.</figcaption>`;
+ return `<figure><div class="row"><h3>${heading}</h3><small>${m?Number(v.ms).toFixed(1)+" ms · "+source:"Layout stopped"}</small></div>
+ ${body}<footer><div class="links">${m?link("Scene",href+".excalidraw")+link("SVG",href+".svg")+link("PNG",href+".png"):""}
+ ${v.editor?link("Editor screen",v.editor):""}</div><span>${m?v.pixels.join(" × "):"Caption c"}</span></footer></figure>`;
+}
+function show(){
+ const route=q("#route").value,elk=q("#ref").value==="elk";
+ const subset=rows.filter(r=>r.profile===profile);
+ const before=r=>r.views[elk?"elk":"before-"+route],after=r=>r.views["after-"+route];
+ const pair=subset.filter(r=>before(r).metrics&&after(r).metrics);
+ const total=(fn,key)=>pair.reduce((n,r)=>n+fn(r).metrics[key],0);
+ const stat=(name,a,b)=>`<div><small>${name}</small><b>${a} → <strong>${b}</strong></b></div>`;
+ const count=f=>subset.filter(r=>f(r).metrics).length+" / "+subset.length;
+ q("#metrics").innerHTML=stat("Rendered",count(before),count(after))+[["Crossings","crossings"],["Shared segments · pairs","sharedPairs"],["Crowding flags","congestion"]].map(([k,f])=>stat(k,total(before,f),total(after,f))).join("");
+ q("#sample").textContent="Geometry totals cover the "+pair.length+" matching "+profile+" cases. "+(elk?"ELK time covers its solver alone. ":"")+(route==="site"?"Site time ends at the editable canvas on loopback.":"Local time ends at native scene validation.");
+ const timing=route==="site"?"editor":"scene";
+ q("#stress").innerHTML=stress.filter(s=>s.profile===profile).map(s=>`<div class="row" style="margin:16px 0">
+ <b>${s.title} · ${s.direction==="LR"?"Left to right":"Top to bottom"}</b>
+ <span>${s.trials.length} attempts &nbsp; · &nbsp; ${s.trials[0].conflicts} → ${s.conflicts} routing conflicts</span>
+ <div class="links">${link("Spec","stress/"+s.id+".json")} ${link("Scene",s.stem+route+".excalidraw")} ${link("SVG",s.stem+route+".svg")} ${link("PNG",s.stem+route+".png")}</div></div>`).join("");
+ q("#cards").innerHTML=subset.map((r,i)=>`<section id="${r.id}"><div class="id">Case 0${i+1}</div><div class="row"><h2>${r.title}</h2>${link("Semantic spec ↗","after/"+r.id+".json")}</div>
+ <p>${notes[r.id]}</p><div class="pair">${panel(r,before(r),elk?"ELK.js":route==="site"?"Before · Site v1":"Before · local",elk?"solver":timing)}
+ ${panel(r,after(r),"After · candidate",timing)}</div></section>`).join("");
+}
+function scale(full){zoom.classList.toggle("full",full);q("#scale").textContent=full?"Fit":"Actual size";}
+q("#cards").onclick=e=>{
+ const button=e.target.closest("button.art");if(!button)return;
+ q("dialog h3").textContent=button.querySelector("img").alt;
+ const img=q("#zoom img");img.src=button.dataset.target;img.alt=q("dialog h3").textContent;
+ scale(false);dialog.showModal();
+};
+q("#scale").onclick=q("#zoom img").onclick=()=>scale(!zoom.classList.contains("full"));
+q(".close").onclick=()=>dialog.close();
+const buttons=[...document.querySelectorAll("form button")];
+for(const b of buttons)b.onclick=()=>{profile=b.textContent;buttons.forEach(s=>s.setAttribute("aria-pressed",s===b));show()};
+q("#ref").onchange=q("#route").onchange=show;
+for(const r of rows.filter(r=>r.profile===profile))q("#jump").add(new Option(r.title,r.id));
+q("#jump").onchange=e=>{if(e.target.value)q("#"+e.target.value).scrollIntoView();else window.scrollTo(0,0)};
+show();
+</script></body></html>

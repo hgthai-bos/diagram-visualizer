@@ -9,6 +9,12 @@ Turn an English or Vietnamese request in Codex into an editable Excalidraw diagr
 
 Both views use [the same synthetic example](templates/team/host-device.json). The shared catalog maps component names to roles and colors. Solid arrows carry data, dashed arrows carry control signals, and dotted links mark dependencies or uncertainty. Changing profiles keeps the graph and element IDs. See the [visual standard](docs/VISUAL-STANDARD.md).
 
+## ChatGPT Web pilot
+
+The [private workspace guide](CHATGPT-WORKSPACE-GUIDE.md) covers an owner-only pilot on ChatGPT Sites. After an approved rollout, teammates will use a shared plugin link and their own ChatGPT sign-in. The native Excalidraw editor runs in their browser. No clone, runtime or desktop developer tool is required for that path.
+
+The pilot uses synthetic examples and private per-account storage. See [security and verification](docs/WORKSPACE-SECURITY-AND-VALIDATION.md) for measured results and outstanding hosted checks. The installation steps below apply to the existing local Codex toolkit.
+
 ## Install once
 
 Use a writable folder outside your project repositories. You need Git, Python 3.11 or newer, your own signed-in Codex client with MCP and skills support, and a local browser. The installer uses Node 24.24.0 with npm 11.21.3 or downloads a checksum-verified runtime into the clone. Initial setup needs access to nodejs.org and registry.npmjs.org.

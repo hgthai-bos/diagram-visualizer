@@ -1,0 +1,7 @@
+.wrangler/
+.sites-runtime/
+.local/
+.openai/hosting.json
+node_modules/
+dist/
+build/

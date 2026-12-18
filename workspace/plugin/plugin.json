@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "engineering-diagrams",
+  "version": "0.1.0",
+  "description": "Create, inspect, edit and export native engineering diagrams in the private workspace Site.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Engineering Diagram Toolkit",
+        "shortDescription": "Draw editable engineering diagrams in English or Vietnamese.",
+        "longDescription": "Build architecture, tensor, memory and data flow diagrams. Open the private editor to adjust the native scene, save revisions and export files.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Draw a technical diagram from DRAM through DMA to L1.",
+          "Vẽ sơ đồ truyền dữ liệu từ DRAM qua DMA đến L1 theo kiểu phác thảo."
+        ],
+        "brandColor": "#2655C7"
+      }
+    }
+  }
+}
